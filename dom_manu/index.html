@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+
+        function clicouBotao() {
+
+            //Captura o H1
+            var h1 = document.querySelector("h1")
+            h1.innerHTML = "Calopsitas são legais"
+            h1.style.color = "white"
+            h1.style.fontSize = "50px"
+
+            var body = document.querySelector("body")
+            body.style.backgroundColor = "purple"
+
+            //Captura a DIV
+            var div = document.querySelector("#itens")
+
+            //Cria um novo elemento H3
+            var novo = document.createElement("h3")
+            novo.innerHTML = "TI é daora!"
+
+            //Adiciona um novo elemento a DIV
+            div.appendChild(novo)
+        }
+
+        function calcularIdade() {
+
+            //Recuperando informações do formulário
+            var nome = document.querySelector("#nome").value
+            var ano = document.querySelector("#ano").value
+            ano = Number(ano)
+
+            //Captura do H2 para exibir resultado
+            var resultado = document.querySelector("#resultado")
+
+            //Calculo da idade
+            var idade = 2026 - ano
+ 
+            //Exibir Idade no H2
+            resultado.style.color = "white"
+            resultado.innerHTML = nome + " , sua idade é: " + idade
+
+
+            //Mudar titulo da pagina
+            
+
+
+            //Captura da DIV, pnde será colocada a imagem
+            var div = document.querySelector("#exibir")
+
+            //Criar elemento IMG
+            var img = document.createElement("img")
+
+            if (idade <= 16) {
+                img.setAttribute("src", "bebe.webp")
+            } else if (idade <= 45) {
+                img.setAttribute("src", "adulto.avif")
+            } else {
+                img.setAttribute("src", "idoso.jpg")
+            }
+
+            //Exclui a imagem anterior
+            div.innerHTML = ""
+            div.appendChild(img)
+
+        }
+
+    </script>
+</head>
+<body>
+    <h1>Um Texto Aqui</h1>
+    <h2>Outro texto Aqui</h2>
+    <p id="calopsita">Calopsitas</p>
+    <p id="senai">SENAI</p>
+    <p id="ti">TI > Logística</p>
+
+    <div id="itens"></div>
+
+    <button onclick="clicouBotao()">clique aqui</button>
+
+    <hr />
+
+    <p>Digite seu nome: </p>
+    <input type="text" id="nome" />
+
+    <p>Digite o ano e que nasceu: </p>
+    <input type="number" id="ano" />
+
+    <h2 id="resultado"></h2>
+
+    <div id="exibir"></div>
+
+    <button onclick="calcularIdade()">Calcular Idade</button>
+
+
+</body>
+</html>
